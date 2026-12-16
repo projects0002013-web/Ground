@@ -725,7 +725,7 @@
   }
   function library() {
     return shell(
-      `${heading("Полка для любопытных", "Чуть больше глубины. Чуть больше понимания.")}<div class="search-wrap"><label class="sr-only" for="library-search">Найти материал</label><input class="input" id="library-search" type="search" placeholder="Найти книгу или тему…" value="${attr(libraryQuery)}" autocomplete="off"></div><div class="filter-row" aria-label="Тип материалов">${[
+      `${heading("Полка для любопытных", "Чуть больше глубины. Чуть больше понимания.")}<section class="panel practice-banner"><span class="eyebrow">ОЛИМПИАДЫ · 9–11 КЛАССЫ</span><h2>Архив областных экзаменов</h2><p>Задания прошлых лет, бланки ответов и автоматическая проверка. Первый комплект — 2024 год.</p><a class="button" href="exam-library.html">Открыть архив →</a></section><div class="search-wrap"><label class="sr-only" for="library-search">Найти материал</label><input class="input" id="library-search" type="search" placeholder="Найти книгу или тему…" value="${attr(libraryQuery)}" autocomplete="off"></div><div class="filter-row" aria-label="Тип материалов">${[
         ["all", "Все материалы"],
         ["notes", "Конспекты и темы"],
         ["books", "Книги"],
