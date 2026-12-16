@@ -61,3 +61,6 @@ jobs:
       - name: Run offline lessons and olympiad scenarios
         run: python -u tests/browser_offline.py -v
 
+
+      - name: Run exam archive scenarios
+        run: python -u tests/browser_exam_archive.py
