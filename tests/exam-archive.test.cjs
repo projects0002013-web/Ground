@@ -35,3 +35,33 @@ test("numeric responses, probabilities, codes and range are normalized conservat
  assert(E.matches("Y C",get("1.1")));
  assert(!E.matches("C Y",get("1.1")));
 });
+
+test("2023 has 100 five-choice answers, independent of 2024",()=>{
+ const p=E.getPaper(2023);
+ assert.equal(p.round1.key.length,100);
+ assert.match(p.round1.key,/^[A-E]{100}$/);
+ assert.deepEqual(p.round1.options,["A","B","C","D","E"]);
+ const all=Object.fromEntries([...p.round1.key].map((v,i)=>[i+1,v]));
+ assert.equal(E.grade1(all,2023).score,100);
+ assert.equal(E.grade1({1:"B",5:"E",100:"A"},2023).score,3);
+ assert.equal(E.grade1({1:"B"},2024).score,0);
+ assert.equal(E.grade1({},2023).max,100);
+ assert.equal(E.getPaper(2022),null);
+});
+test("2023 second round: official total 145, manual solutions 31, automatic 114",()=>{
+ const p=E.getPaper(2023);
+ const entries=p.round2.entries;
+ assert.equal(p.round2.duration,120);
+ assert.equal(p.round2.count,23);
+ const all=Object.fromEntries(entries.filter(e=>e.mode!=="manual").map(e=>[e.id,e.key[0]]));
+ const r=E.grade2(all,2023);
+ assert.equal(r.score,114);
+ assert.equal(r.max,114);
+ assert.equal(r.manualMax,31);
+ assert.equal(r.max+r.manualMax,p.round2.max);
+ assert.equal(r.unknownWeight,0);
+ assert.equal(E.grade2({"2a":"1.8","6":"1/8","7":"Epistasis"},2023).score,0);
+ assert.equal(E.grade2({"1b.1":"E, D, B","3.1":"B","14.1.1":"B","19.2":"С А"},2023).score,3.5);
+ assert.equal(E.grade2({"1b.1":"B,D"},2023).score,0);
+ assert.equal(E.grade2({"1b.1":"B,D,E,F"},2023).score,0);
+});

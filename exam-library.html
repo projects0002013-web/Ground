@@ -22,6 +22,25 @@
  .answer .opts{flex:1 1 0}
  .top label{max-width:100%}
 }
+/* Keep the original paper beside the independently scrolling answer sheet. */
+.reader{position:static}
+.reader-links{font-size:14px;gap:8px 16px}
+.reader h2,.reader p{margin-bottom:6px}
+.reader iframe{margin:12px 0;min-height:220px}
+.local-pdf{margin-top:8px;margin-bottom:0}
+.local-pdf p:empty{display:none}
+@media(min-width:801px){
+ .exam-grid{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);margin-top:20px}
+ .exam-grid>.panel{margin:0;height:clamp(440px,calc(100dvh - 210px),900px)}
+ .reader{display:flex;flex-direction:column;overflow:auto}
+ .reader iframe{height:auto;flex:1 0 220px}
+ .answer-panel{overflow:auto;overscroll-behavior:contain}
+}
+@media(max-width:800px){
+ .exam-grid{gap:12px}
+ .exam-grid>.panel{margin:12px 0 0}
+ .reader iframe{height:60vh}
+}
 </style>
 <script defer src="js/exam-archive.js"></script><script defer src="js/exam-library-ui.js"></script>
 </head>
@@ -36,16 +55,17 @@
 <article class="round" id="round1"><h2>I тур</h2><p id="r1desc">80 вопросов · 80 баллов · 120 минут</p><button class="primary" data-round="1" id="start1">Открыть экзамен</button></article>
 <article class="round" id="round2"><h2>II тур</h2><p id="r2desc">21 задание · автоматическая проверка части ответов</p><button class="primary" data-round="2" id="start2">Открыть экзамен</button></article>
 </div>
-<p><a href="https://daryn.kz/ru/blog/2024/" target="_blank" rel="noopener noreferrer" id="source">Официальный архив РНПЦ «Дарын» ↗</a></p>
+<p><a href="https://daryn.kz/ru/blog/2024/" target="_blank" rel="noopener noreferrer" id="source">Официальный архив РНПЦ «Дарын» ↗</a></p><p><a id="source2" target="_blank" rel="noopener noreferrer" hidden></a></p>
 </section>
 <section id="exam" hidden>
 <div class="top"><button id="back">← Архив</button><strong id="examName"></strong><span class="status" id="timer" aria-live="off"></span></div>
 <div class="exam-grid">
-<aside class="panel reader"><h2 id="paperTitle">Оригинальные задания</h2><p id="paperHelp">Выбери PDF нужного тура и языка на своём устройстве. Файл остаётся в браузере, не отправляется на сервер.</p><input type="file" id="pdf" accept="application/pdf,.pdf"><a id="openPdf" target="_blank" rel="noopener" hidden>Открыть PDF в отдельной вкладке ↗</a><iframe id="pdfFrame" title="PDF экзамена" hidden></iframe><p class="muted" id="fileHint"></p><p><a href="https://daryn.kz/ru/blog/2024/" target="_blank" rel="noopener noreferrer">Дарын · 2024 ↗</a></p></aside>
-<section class="panel"><h2 id="sheetTitle">Бланк ответов</h2><p class="muted" id="instruction"></p><p class="status" id="progress" aria-live="polite"></p><form id="sheet" class="sheet"></form><div class="row" style="margin-top:18px"><button class="primary" id="submit" type="button">Проверить</button><button id="reset" type="button">Начать заново</button></div><div id="result" hidden class="notice" role="status"></div></section>
+<aside class="panel reader"><h2 id="paperTitle">Оригинальные задания</h2><p id="paperHelp" class="muted"></p><div class="row reader-links"><a id="openPdf" target="_blank" rel="noopener noreferrer" hidden>Открыть PDF в отдельной вкладке ↗</a><a href="https://daryn.kz/ru/blog/2024/" target="_blank" rel="noopener noreferrer" id="sourcePaper">Дарын · 2024 ↗</a></div><iframe id="pdfFrame" title="PDF экзамена" referrerpolicy="no-referrer" hidden></iframe><details class="local-pdf"><summary id="pdfLabel">Выбрать свой PDF (необязательно)</summary><input type="file" id="pdf" accept="application/pdf,.pdf"><p class="muted" id="fileHint"></p></details></aside>
+<section class="panel answer-panel" aria-labelledby="sheetTitle"><h2 id="sheetTitle">Бланк ответов</h2><p class="muted" id="instruction"></p><p class="status" id="progress" aria-live="polite"></p><form id="sheet" class="sheet"></form><div class="row" style="margin-top:18px"><button class="primary" id="submit" type="button">Проверить</button><button id="reset" type="button">Начать заново</button></div><div id="result" hidden class="notice" role="status"></div></section>
 </div>
 </section>
 <footer id="foot">Оригинальные задания принадлежат правообладателям. GROUND предоставляет бланк ответов и проверку; результаты хранятся локально в этом браузере, не синхронизируются с аккаунтом и не начисляют XP.</footer>
 </main>
 </body>
 </html>
+
