@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 const A=window.GroundExamArchive,$=id=>document.getElementById(id);
-let lang="ru",year=2024,round=0,grade=10,pdfUrl=null,tickId=null,state={};
+let lang=new URLSearchParams(location.search).get("lang")==="kk"?"kk":"ru",year=2024,round=0,grade=10,pdfUrl=null,tickId=null,state={};
 const key=()=> "ground.examArchive."+year+".v1";
 const paper=()=>A.getPaper(year);
 function loadState(){state={};try{const saved=JSON.parse(localStorage.getItem(key())||"{}");if(saved&&typeof saved==="object")state=saved;}catch{}}
@@ -32,7 +32,12 @@ function filters(){
  }
 }
 function translation(){
- document.documentElement.lang=lang;Object.entries(texts).forEach(([id,i])=>$(id).textContent=t(i));filters();
+ document.documentElement.lang=lang;$("lang").value=lang;
+ $("practiceTitle").textContent=lang==="ru"?"Интерактивный экзамен":"Интерактивті емтихан";
+ $("practiceDesc").textContent=lang==="ru"?"52 авторских задания GROUND · все вопросы на сайте · разбор ошибок":"GROUND 52 авторлық тапсырмасы · барлық сұрақ сайтта · қателерді талдау";
+ $("practiceLink").textContent=lang==="ru"?"Начать тренировку →":"Жаттығуды бастау →";
+ $("practiceLink").href="interactive-exam.html?lang="+lang;
+ Object.entries(texts).forEach(([id,i])=>$(id).textContent=t(i));filters();
  if(round){const p=paper();$("instruction").textContent=round===1&&year===2023?(lang==="ru"?"Выбери по одному ответу A–E. Баллы начисляются только за верные ответы.":"A–E жауаптарын таңда. Тек дұрыс жауапқа балл беріледі."):t(round===1?16:15);
  $("examName").textContent=year+" · "+(round===1?"I":"II")+" тур";
  $("sourcePaper").href=pdfLink(p,round)||p.source;
@@ -71,4 +76,5 @@ $("pdf").addEventListener("change",()=>{const f=$("pdf").files[0];if(!f)return;i
 window.addEventListener("pagehide",()=>{if(pdfUrl)URL.revokeObjectURL(pdfUrl);});
 translation();
 })();
+
 

@@ -83,8 +83,45 @@ try:
         page.locator("#year").select_option("2022")
         assert page.locator("#rounds").is_hidden()
         assert not errors, errors
+        page.locator("#practiceLink").click()
+        assert page.locator("#language").input_value() == "kk"
+        page.locator("#language").select_option("ru")
+        page.locator("#practiceStart1").click()
+        assert page.locator(".question").count() == 40
+        page.locator("#question-1-1 input[value='1']").check()
+        page.locator("#question-1-1 .flag").click()
+        assert "1 / 40" in page.locator("#progressText").inner_text()
+        assert page.locator("#numbers button").first.evaluate("(e)=>e.classList.contains('marked')")
+        page.locator("#singleMode").click()
+        assert page.locator(".question").count() == 1
+        page.locator("#next").click()
+        assert page.locator("#question-1-2").count() == 1
+        page.locator("#allMode").click()
+        assert page.locator(".question").count() == 40
+        page.reload()
+        page.locator("#practiceStart1").click()
+        assert page.locator("#question-1-1 input[value='1']").is_checked()
+        page.locator("#finish").click()
+        assert "1 / 40" in page.locator("#result").inner_text()
+        assert page.locator("#question-1-1 .feedback").is_visible()
+        page.locator("#reviewFilter").click()
+        assert page.locator(".question").count() == 39
+        page.locator("#back").click()
+        page.locator("#practiceStart2").click()
+        assert page.locator(".question").count() == 12
+        page.locator("#answer-2-1").fill("16")
+        page.locator("#question-2-4 input[value='0']").check()
+        page.locator("#question-2-4 input[value='2']").check()
+        page.locator("#language").select_option("kk")
+        assert page.locator("#answer-2-1").input_value() == "16"
+        assert page.locator("#question-2-4 input[value='0']").is_checked()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#finish").click()
+        assert "4 / 24" in page.locator("#result").inner_text()
+        assert not errors, errors
         browser.close()
-        print("Exam archive browser checks passed")
+        print("Exam archive and interactive practice browser checks passed")
 finally:
     server.shutdown()
+
 
