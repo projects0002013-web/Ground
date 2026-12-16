@@ -56,7 +56,7 @@ const r2_2023=[
  ...list("23",["B","A","B","C","A","C"],1,"latin")
 ];
 const papers={
- 2024:{...archive,round1:{...archive.round1,options:["A","B","C","D"],key:round1Key},round2:{...archive.round2,entries:r2}},
+ 2024:{...archive,round1:{...archive.round1,options:["A","B","C","D"],key:round1Key,pdf:{ru:"12SomepsWZTbVXwqxOS8QVHd4gwAPPI0R",kk:"1uKnT6K3mswXU7rS40PQAbk0sn-V2KyvW"}},round2:{...archive.round2,entries:r2,pdf:{ru:"1ZCo6C2r6wCsPANAo0tt0mwvvvj3O6Pi_",kk:"1HJa9gspRgmOJtF3VqOlnPNoKQV1sywCG"}}},
  2023:{year:2023,schoolYear:"2022–2023",grade:10,round1Grades:[10],languages:["ru","kk"],source:"https://daryn.kz/ro/2022-2023/oblast/bio10.pdf",
   round1:{duration:120,count:100,max:100,options:["A","B","C","D","E"],key:round1Key2023,pdf:"https://daryn.kz/ro/2022-2023/oblast/bio10.pdf"},
   round2:{duration:120,count:23,max:145,entries:r2_2023,pdf:"https://daryn.kz/ro/2022-2023/oblast/2bio10.pdf"}}

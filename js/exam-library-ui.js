@@ -5,7 +5,7 @@ let lang="ru",year=2024,round=0,grade=10,pdfUrl=null,tickId=null,state={};
 const key=()=> "ground.examArchive."+year+".v1";
 const paper=()=>A.getPaper(year);
 function loadState(){state={};try{const saved=JSON.parse(localStorage.getItem(key())||"{}");if(saved&&typeof saved==="object")state=saved;}catch{}}
-function pdfLink(p,r){const url=p&&p["round"+r].pdf;return url?url+"#page="+(lang==="kk"?1:14):null;}
+function pdfLink(p,r,embed=false){const pdf=p?.["round"+r]?.pdf;if(!pdf)return null;if(typeof pdf==="object"){const id=pdf[lang];return id?"https://drive.google.com/file/d/"+id+(embed?"/preview":"/view"):null;}return pdf+"#page="+(lang==="kk"?1:14);}
 
 const loc={
 ru:["Архив олимпиад","Областной этап · Биология · 9–11 классы","Язык заданий","Год","Класс","I тур общий для 9–11 классов; II тур представлен для 10 класса.","Комплект ещё не добавлен.","80 вопросов · 80 баллов · 120 минут","21 задание · часть проверяется автоматически","Открыть экзамен","Официальный архив РНПЦ «Дарын» ↗","← Архив","Оригинальные задания","Выбери PDF нужного тура и языка на своём устройстве. Файл остаётся в браузере и не отправляется на сервер.","Бланк ответов","Внеси ответы из PDF. Изображения и сложные задания проверяются вручную, а баллы с неясным распределением не включаются в автоматический итог.","Выбери по одному ответу A–D. Баллы начисляются только за верные ответы.","Проверить","Начать заново","Открыть PDF в отдельной вкладке ↗","Оригиналы принадлежат правообладателям. Результаты хранятся только в этом браузере; без синхронизации с аккаунтом и XP.","проверяется вручную","Ответов","Автоматический результат","Ручная проверка","Суммарный официальный балл пока не вычисляется: в задании 16.1 вес не указан; у некоторых заданий нет детальной разбивки баллов.","Верно","Неверно","Пропущено","Начать новую попытку?","Завершить попытку? После проверки ответы будут заблокированы.","Время вышло","Осталось","файл заданий"],
@@ -36,7 +36,12 @@ function translation(){
  if(round){const p=paper();$("instruction").textContent=round===1&&year===2023?(lang==="ru"?"Выбери по одному ответу A–E. Баллы начисляются только за верные ответы.":"A–E жауаптарын таңда. Тек дұрыс жауапқа балл беріледі."):t(round===1?16:15);
  $("examName").textContent=year+" · "+(round===1?"I":"II")+" тур";
  $("sourcePaper").href=pdfLink(p,round)||p.source;
- $("sourcePaper").textContent=p["round"+round].pdf?(lang==="ru"?"Открыть официальные задания ↗":"Ресми тапсырмаларды ашу ↗"):"Дарын · "+year+" ↗";
+ $("sourcePaper").hidden=!pdfUrl;
+ $("sourcePaper").textContent=lang==="ru"?"Оригинал на сайте организатора ↗":"Ұйымдастырушының түпнұсқасы ↗";
+ $("paperHelp").textContent=lang==="ru"?"Задания загружаются из официального архива. Если PDF не отображается, открой оригинал отдельно или выбери свой файл.":"Тапсырмалар ресми мұрағаттан жүктеледі. PDF көрсетілмесе, түпнұсқаны жеке бетте аш немесе өз файлыңды таңда.";
+ $("pdfLabel").textContent=lang==="ru"?"Выбрать свой PDF (необязательно)":"Өз PDF файлыңды таңдау (міндетті емес)";
+ $("pdfFrame").title=lang==="ru"?"Оригинальные задания экзамена":"Емтиханның түпнұсқа тапсырмалары";
+ if(!pdfUrl){const source=pdfLink(p,round,true);if(source){$("pdfFrame").src=source;$("pdfFrame").hidden=false;$("openPdf").href=pdfLink(p,round);$("openPdf").hidden=false;}}
  render();}
 }
 function dropPdf(){if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=null;$("pdf").value="";$("pdfFrame").hidden=true;$("pdfFrame").removeAttribute("src");$("openPdf").hidden=true;$("openPdf").removeAttribute("href");$("fileHint").textContent="";}
@@ -62,7 +67,7 @@ $("back").addEventListener("click",()=>{round=0;clearInterval(tickId);dropPdf();
 $("submit").addEventListener("click",()=>{if(!active().finished&&confirm(t(30)))finish();});
 $("reset").addEventListener("click",()=>{if(confirm(t(29))){newAttempt();render();tick();}});
 $("sheet").addEventListener("submit",e=>e.preventDefault());
-$("pdf").addEventListener("change",()=>{const f=$("pdf").files[0];if(!f)return;if(f.type!=="application/pdf"&&!/\.pdf$/i.test(f.name)){dropPdf();return;}if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(f);$("pdfFrame").src=pdfUrl;$("pdfFrame").hidden=false;$("openPdf").href=pdfUrl;$("openPdf").hidden=false;$("fileHint").textContent=t(33)+": "+f.name;});
+$("pdf").addEventListener("change",()=>{const f=$("pdf").files[0];if(!f)return;if(f.type!=="application/pdf"&&!/\.pdf$/i.test(f.name)){dropPdf();return;}if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(f);$("pdfFrame").src=pdfUrl;$("pdfFrame").hidden=false;$("openPdf").href=pdfUrl;$("openPdf").hidden=false;$("fileHint").textContent=t(33)+": "+f.name;$("sourcePaper").hidden=false;});
 window.addEventListener("pagehide",()=>{if(pdfUrl)URL.revokeObjectURL(pdfUrl);});
 translation();
 })();
