@@ -41,14 +41,17 @@
  .exam-grid>.panel{margin:12px 0 0}
  .reader iframe{height:60vh}
 }
+
+.practice-entry{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:#e7f2e9;border:1px solid #b3d0bc;border-radius:14px;padding:18px;margin:0 0 22px}.practice-entry h2{font-size:20px;margin-bottom:4px}.practice-entry p{margin:0}.practice-entry a{display:inline-flex;align-items:center;min-height:44px;background:var(--green);color:#fff;padding:10px 15px;border-radius:10px;text-decoration:none}
 </style>
-<script defer src="js/exam-archive.js?v=447cf64"></script><script defer src="js/exam-library-ui.js?v=447cf64"></script>
+<script defer src="js/exam-archive.js?v=447cf64"></script><script defer src="js/exam-library-ui.js?v=practice1"></script>
 </head>
 <body>
 <main>
 <header class="top"><a class="brand" href="./#library">❧ GROUND</a><label><span id="langLabel">Язык заданий</span> <select id="lang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label></header>
 <h1 id="title">Архив олимпиад</h1><p id="subtitle" class="muted">Областной этап · Биология · 9–11 классы</p>
 <section class="panel" id="catalog">
+<article class="practice-entry"><div><h2 id="practiceTitle">Интерактивный экзамен</h2><p id="practiceDesc" class="muted">52 авторских задания GROUND · все вопросы на сайте · разбор ошибок</p></div><a id="practiceLink" href="interactive-exam.html">Начать тренировку →</a></article>
 <div class="filters"><label><span id="yearLabel">Год</span><select id="year"></select></label><label><span id="gradeLabel">Класс</span><select id="grade"><option>9</option><option selected>10</option><option>11</option></select></label></div>
 <p class="muted" id="availability"></p>
 <div class="rounds" id="rounds">
@@ -68,4 +71,5 @@
 </main>
 </body>
 </html>
+
 
